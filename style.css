@@ -1,0 +1,429 @@
+/* =============================================
+   BOLO DE CENOURA — style.css
+   Tema: Feminino Elegante · Rosa & Chocolate
+   ============================================= */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rosa-claro:   #fce8e8;
+  --rosa-medio:   #f4b8b8;
+  --rosa-forte:   #e07b7b;
+  --laranja-bolo: #e8864a;
+  --marrom-calda: #5c2e0e;
+  --marrom-medio: #8b4513;
+  --creme:        #fdf6f0;
+  --branco:       #ffffff;
+  --texto:        #3d2012;
+  --texto-suave:  #7a5c4e;
+  --sombra:       rgba(92, 46, 14, 0.12);
+
+  --font-titulo: 'Playfair Display', Georgia, serif;
+  --font-corpo:  'Lato', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-corpo);
+  background-color: var(--creme);
+  color: var(--texto);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ---------- TIPOGRAFIA GERAL ---------- */
+h1, h2, h3 {
+  font-family: var(--font-titulo);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--branco);
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+  font-size: 0.7em;
+  opacity: 0.9;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--marrom-calda);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--marrom-medio);
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  position: relative;
+  background: linear-gradient(135deg, #c0604a 0%, #a84332 40%, #7a2e1e 100%);
+  padding: 4rem 1.5rem 5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.header-tag {
+  font-family: var(--font-corpo);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  font-size: 0.8rem;
+  color: var(--rosa-claro);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.header-sub {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* Pétalas decorativas */
+.header-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  border-radius: 50% 10% 50% 10%;
+  opacity: 0.08;
+  background: var(--rosa-claro);
+}
+
+.p1 { width: 200px; height: 200px; top: -60px; left: -40px; transform: rotate(30deg); }
+.p2 { width: 150px; height: 150px; bottom: -30px; right: 5%; transform: rotate(-20deg); }
+.p3 { width: 100px; height: 100px; top: 20%; left: 10%; transform: rotate(60deg); }
+.p4 { width: 120px; height: 120px; top: 10%; right: 8%; transform: rotate(-45deg); }
+
+/* ---------- MAIN ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+}
+
+/* ---------- HERO / IMAGEM ---------- */
+.hero-section {
+  margin-top: -2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.cake-image-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px var(--sombra), 0 4px 12px rgba(0,0,0,0.1);
+  max-height: 420px;
+}
+
+.cake-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.cake-image-wrap:hover .cake-img {
+  transform: scale(1.03);
+}
+
+.img-badge {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  background: var(--branco);
+  color: var(--marrom-calda);
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ---------- INFO RÁPIDA ---------- */
+.quick-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.info-card {
+  background: var(--branco);
+  border-radius: 14px;
+  padding: 1.2rem 0.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 4px 18px var(--sombra);
+  border: 1px solid var(--rosa-claro);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--sombra);
+}
+
+.info-icon  { font-size: 1.5rem; }
+.info-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--texto-suave); }
+.info-value { font-family: var(--font-titulo); font-weight: 600; color: var(--marrom-calda); font-size: 1rem; }
+
+/* ---------- SEÇÕES GENÉRICAS ---------- */
+.section {
+  margin-bottom: 3.5rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--rosa-forte);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+/* ---------- INGREDIENTES ---------- */
+.ingredients-section {
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 24px var(--sombra);
+  border: 1px solid var(--rosa-claro);
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.ing-group-title {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--rosa-claro);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--rosa-claro);
+  font-size: 0.95rem;
+  color: var(--texto);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+ul li:last-child { border-bottom: none; }
+
+ul li::before {
+  content: '✿';
+  color: var(--rosa-forte);
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.qty {
+  font-weight: 700;
+  color: var(--laranja-bolo);
+  min-width: fit-content;
+}
+
+/* ---------- MODO DE PREPARO ---------- */
+.preparo-section {
+  background: linear-gradient(135deg, #fff5f0 0%, #fce8e8 100%);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 24px var(--sombra);
+  border: 1px solid var(--rosa-medio);
+}
+
+.steps-list {
+  list-style: none;
+  counter-reset: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: rgba(255,255,255,0.7);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(200,120,80,0.07);
+  transition: box-shadow 0.2s;
+}
+
+.steps-list li:hover {
+  box-shadow: 0 6px 20px rgba(200,120,80,0.12);
+}
+
+.step-num {
+  font-family: var(--font-titulo);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--rosa-medio);
+  line-height: 1;
+  min-width: 2.5rem;
+  padding-top: 0.1rem;
+}
+
+.step-content {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.step-content strong {
+  color: var(--marrom-calda);
+}
+
+/* ---------- DICA ---------- */
+.tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(135deg, #fff8e7, #fff3d9);
+  border-left: 4px solid var(--laranja-bolo);
+  border-radius: 0 14px 14px 0;
+  padding: 1.4rem 1.6rem;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 18px rgba(232, 134, 74, 0.12);
+}
+
+.tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+/* ---------- BOTÃO ---------- */
+.cta-section {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.bon-appetit-btn {
+  background: linear-gradient(135deg, var(--rosa-forte) 0%, #c0504a 100%);
+  color: var(--branco);
+  border: none;
+  padding: 1rem 2.4rem;
+  font-family: var(--font-titulo);
+  font-size: 1.1rem;
+  font-style: italic;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(200, 80, 80, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.bon-appetit-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(200, 80, 80, 0.45);
+  background: linear-gradient(135deg, #e07070 0%, #b04040 100%);
+}
+
+.bon-appetit-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  background: var(--marrom-calda);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.heart { color: var(--rosa-medio); font-size: 1.1rem; }
+.footer-sub { font-size: 0.78rem; margin-top: 0.4rem; opacity: 0.55; }
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
+
+/* Tablet */
+@media (max-width: 700px) {
+  .quick-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ingredients-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredients-section,
+  .preparo-section {
+    padding: 2rem 1.2rem;
+  }
+
+  .cake-img {
+    height: 280px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .site-header {
+    padding: 3rem 1rem 4rem;
+  }
+
+  h1 { font-size: 1.9rem; }
+
+  .quick-info {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+
+  .info-card { padding: 1rem 0.5rem; }
+
+  .steps-list li {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .step-num { font-size: 1.4rem; }
+
+  .bon-appetit-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+}
